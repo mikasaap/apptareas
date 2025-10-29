@@ -1,0 +1,42 @@
+{% extends 'layouts/base.html' %} {% block navbar %} {% include
+'layouts/navbar.html' %} {% endblock %} {% block content %}
+<a
+  href="{{ url_for('dashboard.new_task', user_id=session.get('user_id')) }}"
+  class="btn btn-primary mb-3"
+  >Nueva Tarea</a
+>
+<h1>Tareas</h1>
+<table class="table table-striped table-hover">
+  <thead class="table-dark">
+    <tr>
+      <th>ID</th>
+      <th>Titulo</th>
+      <th>Descripcion</th>
+      <th>Completado</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for task in tasks %}
+    <tr>
+      <td>{{ task.id }}</td>
+      <td>{{ task.title }}</td>
+      <td>{{ task.description }}</td>
+      <td>{% if task.completed %}Sí{% else %}No{% endif %}</td>
+      <td>
+        <a
+          href="{{ url_for('dashboard.edit_task', task_id=task.id) }}"
+          class="btn btn-sm btn-warning"
+          >Editar</a
+        >
+        <a
+          href="{{ url_for('dashboard.delete_task', task_id=task.id) }}"
+          class="btn btn-sm btn-success"
+          >Eliminar</a
+        >
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'layouts/base.html' %} {% block content %} {% if task %}
+<h1>Editar Tarea</h1>
+{% else %}
+<h1>Nueva Tarea</h1>
+{% endif %}
+<form method="POST" action="{{ url_for('dashboard.new_task') }}">
+  <div class="mb-3">
+    <label for="title" class="form-label">Titulo</label>
+    <input
+      type="text"
+      class="form-control"
+      name="title"
+      required
+      value="{{
+    task.title if task else '' }}"
+    />
+  </div>
+  <div class="mb-3">
+    <label for="description" class="form-label">Descripción</label>
+    <input
+      type="text"
+      class="form-control"
+      name="description"
+      required
+      value="{{ task.description if task else '' }}"
+    />
+  </div>
+  <button type="submit" class="btn btn-primary">Enviar</button>
+</form>
+{% endblock %}
